@@ -23,6 +23,25 @@ jobs:
         run: | # 安装依赖包
           pip install -r ./requirements.txt 
           
+      - name: 生成 config.ini
+        env:
+          DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
+        run: |
+          cat > config.ini <<EOF
+          [tiku]
+          provider=TikuGo,AI
+          endpoint=https://api.deepseek.com/v1
+          key=$DEEPSEEK_KEY
+          model=deepseek-chat
+          http_proxy=
+          min_interval_seconds=5
+          check_llm_connection=true
+          submit=false
+          cover_rate=0.9
+          delay=1.0
+          true_list=正确,对,√,是
+          false_list=错误,错,×,否,不对,不正确
+          EOF
       
       - name: Run main.py
         env:

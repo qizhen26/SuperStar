@@ -440,4 +440,4 @@ docker run -d --name superstar -v /你的目录:/config superstar
 ![截图](/images/reward.jpg)
 
 .
-.
+..
